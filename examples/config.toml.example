@@ -1,0 +1,17 @@
+# HyperFlare server configuration example for GB10 (SM121)
+# Replace /path/to/work with your own workspace directory.
+
+[server]
+advertise = false
+
+[paths]
+hub_cache      = "/path/to/hf/hub"
+core_cache     = "/path/to/work/cores"
+kernel_cache   = "/path/to/work/kernels"
+export_staging = "/path/to/work/staging"
+prefix_cache   = "/path/to/work/prefix"
+
+[prefix_cache]
+memory     = "0"
+# Use 64G+ for long 512K-1M sessions so KV blocks are not dropped as oversize.
+disk_limit = "64G"
